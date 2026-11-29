@@ -1,0 +1,6 @@
+{
+  "name": "UdhaarBook",
+  "description": "Smart Digital Udhaar & Ledger Management Platform for Indian shopkeepers, retail stores, and wholesalers with automated WhatsApp notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

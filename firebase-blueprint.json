@@ -1,0 +1,377 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated platform user profile (Shopkeeper, Super Admin, or Customer).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["shopkeeper", "super_admin", "customer"] },
+        "activeShopId": { "type": "string", "maxLength": 128 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "Shop": {
+      "title": "Shop",
+      "description": "Registered retail shop or business using UdhaarBook.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "whatsappPhone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 100 },
+        "gstin": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["active", "suspended", "inactive"] },
+        "plan": { "type": "string", "enum": ["starter", "growth", "enterprise"] },
+        "reminderDelayMinutes": { "type": "number" },
+        "followUpIntervalHours": { "type": "number" },
+        "autoRemindersEnabled": { "type": "boolean" },
+        "whatsappMode": { "type": "string", "enum": ["live", "demo"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "ownerEmail", "name", "category", "phone", "status", "plan", "reminderDelayMinutes", "followUpIntervalHours", "autoRemindersEnabled", "whatsappMode", "createdAt", "updatedAt"]
+    },
+    "ShopMember": {
+      "title": "ShopMember",
+      "description": "Authorized staff or owner member for a shop.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["owner", "manager", "staff"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "shopId", "email", "role", "createdAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Shop-scoped credit customer record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerCode": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobile": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 300 },
+        "ledgerShareToken": { "type": "string", "minLength": 16, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ledgerLinkRevoked": { "type": "boolean" },
+        "whatsappConsent": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shopId", "shopOwnerUid", "customerCode", "fullName", "mobile", "whatsappNumber", "ledgerShareToken", "ledgerLinkRevoked", "whatsappConsent", "status", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Reusable shop product catalog item for quick bill entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "defaultUnit": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "defaultPricePaise": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shopId", "shopOwnerUid", "name", "defaultUnit", "defaultPricePaise", "createdAt"]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "Credit (udhaar) bill with multiple line items stored in fixed-precision integer paise.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "billNumber": { "type": "string", "minLength": 3, "maxLength": 50 },
+        "billDateIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "items": { "type": "array" },
+        "subtotalPaise": { "type": "number" },
+        "discountPaise": { "type": "number" },
+        "totalAmountPaise": { "type": "number" },
+        "paidAmountPaise": { "type": "number" },
+        "outstandingPaise": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "partial", "paid"] },
+        "notes": { "type": "string", "maxLength": 300 },
+        "isReversed": { "type": "boolean" },
+        "reversalReason": { "type": "string", "maxLength": 300 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shopId", "shopOwnerUid", "customerId", "customerName", "billNumber", "billDateIso", "items", "subtotalPaise", "discountPaise", "totalAmountPaise", "paidAmountPaise", "outstandingPaise", "paymentStatus", "isReversed", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Independent payment record with bill allocations in integer paise.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "paymentNumber": { "type": "string", "minLength": 3, "maxLength": 50 },
+        "amountPaise": { "type": "number" },
+        "paymentDateIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "method": { "type": "string", "enum": ["cash", "upi", "bank_transfer", "other"] },
+        "upiRef": { "type": "string", "maxLength": 100 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "allocations": { "type": "array" },
+        "isReversed": { "type": "boolean" },
+        "reversalReason": { "type": "string", "maxLength": 300 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shopId", "shopOwnerUid", "customerId", "customerName", "paymentNumber", "amountPaise", "paymentDateIso", "method", "allocations", "isReversed", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "LedgerAdjustment": {
+      "title": "LedgerAdjustment",
+      "description": "Authorized credit note, waiver, or reversal adjustment entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "billId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["credit_note", "waiver", "reversal", "correction"] },
+        "amountPaise": { "type": "number" },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shopId", "shopOwnerUid", "customerId", "type", "amountPaise", "reason", "createdByUid", "createdAt"]
+    },
+    "ReminderJob": {
+      "title": "ReminderJob",
+      "description": "Scheduled automated payment reminder job for an unpaid or partial bill.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "billId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "scheduledForIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "status": { "type": "string", "enum": ["scheduled", "sent", "skipped_paid", "cancelled", "failed"] },
+        "attemptCount": { "type": "number" },
+        "lastError": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shopId", "shopOwnerUid", "customerId", "billId", "scheduledForIso", "status", "attemptCount", "createdAt", "updatedAt"]
+    },
+    "MessageLog": {
+      "title": "MessageLog",
+      "description": "WhatsApp message delivery tracking and audit record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "recipientPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "messageType": { "type": "string", "enum": ["new_bill", "reminder", "partial_payment", "full_payment"] },
+        "templateName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "messageBody": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "relatedEntityType": { "type": "string", "enum": ["bill", "payment"] },
+        "relatedEntityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "mode": { "type": "string", "enum": ["live", "demo", "manual_share"] },
+        "deliveryStatus": { "type": "string", "enum": ["queued", "sent", "delivered", "pending_retry", "failed", "demo_only"] },
+        "failureReason": { "type": "string", "maxLength": 400 },
+        "whatsappMessageId": { "type": "string", "maxLength": 150 },
+        "attemptCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shopId", "shopOwnerUid", "customerId", "customerName", "recipientPhone", "messageType", "templateName", "messageBody", "relatedEntityType", "relatedEntityId", "mode", "deliveryStatus", "attemptCount", "createdAt", "updatedAt"]
+    },
+    "Dispute": {
+      "title": "Dispute",
+      "description": "Customer-reported discrepancy on a bill or payment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "entityType": { "type": "string", "enum": ["bill", "payment"] },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "entityRef": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["open", "under_review", "resolved", "rejected"] },
+        "resolutionNotes": { "type": "string", "maxLength": 500 },
+        "reportedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shopId", "shopOwnerUid", "customerId", "customerName", "entityType", "entityId", "entityRef", "reason", "status", "reportedByUid", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable financial and administrative audit trail entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "actorRole": { "type": "string", "enum": ["shopkeeper", "super_admin", "customer"] },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "entityType": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shopId", "shopOwnerUid", "actorUid", "actorEmail", "actorRole", "action", "entityType", "entityId", "summary", "createdAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "SaaS subscription plan record per shop.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "plan": { "type": "string", "enum": ["starter", "growth", "enterprise"] },
+        "monthlyFeePaise": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "past_due", "cancelled"] },
+        "renewsAtIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shopId", "shopOwnerUid", "shopName", "plan", "monthlyFeePaise", "status", "renewsAtIso", "createdAt", "updatedAt"]
+    },
+    "PlatformSetting": {
+      "title": "PlatformSetting",
+      "description": "Global platform configuration controlled by Super Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "defaultReminderMinutes": { "type": "number" },
+        "maxRetryAttempts": { "type": "number" },
+        "whatsappApiVersion": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "supportEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "defaultReminderMinutes", "maxRetryAttempts", "whatsappApiVersion", "supportEmail", "maintenanceMode", "updatedByUid", "updatedAt"]
+    },
+    "LedgerShare": {
+      "title": "LedgerShare",
+      "description": "Revocable token-keyed snapshot allowing a customer to inspect their own ledger without installing the app.",
+      "type": "object",
+      "properties": {
+        "shareToken": { "type": "string", "minLength": 16, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "shopPhone": { "type": "string", "maxLength": 30 },
+        "shopAddress": { "type": "string", "maxLength": 300 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerCode": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerMobile": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "revoked": { "type": "boolean" },
+        "totalCreditPaise": { "type": "number" },
+        "totalPaidPaise": { "type": "number" },
+        "totalAdjustedPaise": { "type": "number" },
+        "outstandingPaise": { "type": "number" },
+        "bills": { "type": "array" },
+        "payments": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shareToken", "shopId", "shopOwnerUid", "shopName", "customerId", "customerCode", "customerName", "customerMobile", "revoked", "totalCreditPaise", "totalPaidPaise", "totalAdjustedPaise", "outstandingPaise", "bills", "payments", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile document keyed by Firebase Auth UID."
+    },
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/Shop" },
+      "description": "Registered retail shop root document."
+    },
+    "/shops/{shopId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/ShopMember" },
+      "description": "Shop team membership documents."
+    },
+    "/shops/{shopId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Shop-isolated customer records."
+    },
+    "/shops/{shopId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Shop product catalog for bill item entry."
+    },
+    "/shops/{shopId}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/Bill" },
+      "description": "Credit (udhaar) bills per shop."
+    },
+    "/shops/{shopId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Customer payment records per shop."
+    },
+    "/shops/{shopId}/adjustments/{adjustmentId}": {
+      "schema": { "$ref": "#/entities/LedgerAdjustment" },
+      "description": "Credit notes, waivers, and reversal entries."
+    },
+    "/shops/{shopId}/reminderJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/ReminderJob" },
+      "description": "Automated WhatsApp reminder schedule jobs."
+    },
+    "/shops/{shopId}/messageLogs/{logId}": {
+      "schema": { "$ref": "#/entities/MessageLog" },
+      "description": "WhatsApp message delivery logs."
+    },
+    "/shops/{shopId}/disputes/{disputeId}": {
+      "schema": { "$ref": "#/entities/Dispute" },
+      "description": "Customer-reported bill and payment disputes."
+    },
+    "/shops/{shopId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only financial and admin audit trail."
+    },
+    "/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Platform subscription plans per shop."
+    },
+    "/platformSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSetting" },
+      "description": "Global application settings managed by Super Admin."
+    },
+    "/ledger_shares/{shareToken}": {
+      "schema": { "$ref": "#/entities/LedgerShare" },
+      "description": "Revocable token-keyed customer ledger view."
+    }
+  }
+}
